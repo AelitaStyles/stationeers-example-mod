@@ -1,4 +1,8 @@
-﻿using System;
+﻿// Copyright (c) 2026 Aelita Styles
+// Based on stationeers-example-mod by aproposmath (https://github.com/aproposmath/stationeers-example-mod)
+// SPDX-License-Identifier: MIT
+
+using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -15,19 +19,22 @@ internal static class Program {
 			CreateNoWindow = true
 		};
 
-		using var p = Process.Start(psi);
+		try {
+			using var p = Process.Start(psi);
+			if (p == null)
+				return "v0.0.0-0-dev";
 
-		if (p == null)
-			throw new InvalidOperationException("Failed to start 'git' process.");
+			var stdout = p.StandardOutput.ReadToEnd().Trim();
+			p.StandardError.ReadToEnd();
+			p.WaitForExit();
 
-		var stdout = p.StandardOutput.ReadToEnd().Trim();
-		var stderr = p.StandardError.ReadToEnd().Trim();
-		p.WaitForExit();
+			if (p.ExitCode != 0 || string.IsNullOrWhiteSpace(stdout))
+				return "v0.0.0-0-dev";
 
-		if (p.ExitCode != 0 || string.IsNullOrWhiteSpace(stdout))
+			return stdout;
+		} catch {
 			return "v0.0.0-0-dev";
-
-		return stdout;
+		}
 	}
 
 	private static string ParseVersion(string describe) {

@@ -11,6 +11,9 @@
 	<Description>[h1]ExampleMod[/h1]
 
 		Description goes here.
+
+		[h2]Requirements[/h2]
+		Requires [url=https://github.com/StationeersLaunchPad/StationeersLaunchPad]StationeersLaunchPad[/url] (and BepInEx). Subscribing on Steam alone will not load this mod.
 	</Description>
 	<!-- The whole contents of ChangeLog should be changed for each publication for Steam workshop page -->
 	<ChangeLog>
