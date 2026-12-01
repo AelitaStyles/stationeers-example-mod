@@ -10,10 +10,23 @@
 	<!-- Steam description using steam styling tags for Steam workshop page -->
 	<Description>[h1]ExampleMod[/h1]
 
-		Description goes here.
+		Short summary here.
+
+		[h2]Features[/h2]
+		[list]
+		[*][b]Feature:[/b] Description.
+		[/list]
+
+		[h2]Configuration[/h2]
+		Settings can be changed in StationeersLaunchPad's mod config menu.
 
 		[h2]Requirements[/h2]
 		Requires [url=https://github.com/StationeersLaunchPad/StationeersLaunchPad]StationeersLaunchPad[/url] (and BepInEx). Subscribing on Steam alone will not load this mod.
+
+		[h2]Bug Reports &amp; Contributions[/h2]
+		Source code, bug reports, and pull requests are welcome on [url=https://github.com/AelitaStyles/stationeers-example-mod]GitHub[/url].
+
+		[b]AI Disclosure:[/b] Designed and tested by me with human-made assets; AI is only used for C# coding assistance and every line is reviewed. If it breaks, yell at me and I'll fix it.
 	</Description>
 	<!-- The whole contents of ChangeLog should be changed for each publication for Steam workshop page -->
 	<ChangeLog>
