@@ -8,25 +8,37 @@ using HarmonyLib;
 
 namespace ExampleMod;
 
-// Add Harmony patches here.
-// Notes for Stationeers mods:
-// - Guard client-only visuals, materials, thumbnails, audio, and UI with `if (GameManager.IsBatchMode) return;`
-//   so headless dedicated servers stay clean.
-// - Clear per-session / server-override static state in `WorldManager.ClearWorld`.
-// - Clear any static prefab or material caches in `Prefab.Clear` so reloading a world never holds destroyed Unity objects.
-// - Simulation callbacks (power, atmospherics, IC10, occupancy sensors) can run off the main thread:
-//   never touch UnityEngine objects (Transform, Material, Renderer, GetComponent) there; set a volatile flag and apply in Update().
+/// <summary>
+/// Harmony lifecycle patches for resetting per-world state and prefab caches.
+/// </summary>
+/// <remarks>
+/// Guard visuals, materials, thumbnails, audio, and UI with <c>GameManager.IsBatchMode</c> for headless servers.
+/// Simulation callbacks (power, atmospherics, IC10, sensors) can run off the main thread; set volatile flags there
+/// and apply Unity calls in <c>Update()</c>.
+/// </remarks>
 internal static class Patches {
+	/// <summary>
+	/// Resets per-world and server-synced session state when leaving a world.
+	/// </summary>
 	[HarmonyPatch(typeof(WorldManager), nameof(WorldManager.ClearWorld))]
 	private static class ClearWorldPatch {
+		/// <summary>
+		/// Runs after <see cref="WorldManager.ClearWorld"/> to clear session state.
+		/// </summary>
 		[HarmonyPostfix]
 		private static void Postfix() {
 			// Reset per-world / server-synced session state here.
 		}
 	}
 
+	/// <summary>
+	/// Resets static prefab and material caches before Unity destroys world prefabs.
+	/// </summary>
 	[HarmonyPatch(typeof(Prefab), nameof(Prefab.Clear))]
 	private static class PrefabClearPatch {
+		/// <summary>
+		/// Runs after <see cref="Prefab.Clear"/> to drop references to destroyed Unity objects.
+		/// </summary>
 		[HarmonyPostfix]
 		private static void Postfix() {
 			// Reset static prefab/material caches here.

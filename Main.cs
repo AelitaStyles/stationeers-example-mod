@@ -13,6 +13,9 @@ using StationeersMods.Interface;
 
 namespace ExampleMod;
 
+/// <summary>
+/// BepInEx and StationeersLaunchPad entry point for the mod.
+/// </summary>
 [StationeersMod(PluginGuid, PluginName, PluginVersion)]
 [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
 public sealed class ExampleModPlugin : BaseUnityPlugin {
@@ -29,6 +32,9 @@ public sealed class ExampleModPlugin : BaseUnityPlugin {
 	internal static Mod BoosterMod { get; private set; }
 	internal static Harmony HarmonyInstance { get; private set; }
 
+	/// <summary>
+	/// Initialises LaunchPadBooster registration and applies Harmony patches.
+	/// </summary>
 	private void Awake() {
 		Log = Logger;
 
@@ -38,7 +44,7 @@ public sealed class ExampleModPlugin : BaseUnityPlugin {
 			);
 
 			BoosterMod = new Mod(PluginGuid, PluginVersion);
-			// Configure LaunchPadBooster networking and save types here:
+			// Register custom SaveData types and multiplayer networking here:
 			// BoosterMod.AddSaveDataType<MySaveData>();
 			// BoosterMod.Networking.Required = true;
 			// BoosterMod.Networking.VersionValidator = new MajorMinorVersionValidator();
@@ -53,6 +59,9 @@ public sealed class ExampleModPlugin : BaseUnityPlugin {
 		}
 	}
 
+	/// <summary>
+	/// Removes Harmony patches when the plugin unloads.
+	/// </summary>
 	private void OnDestroy() {
 		Log.LogInfo($"OnDestroy (Version: {PluginVersionGit})");
 		HarmonyInstance?.UnpatchSelf();
@@ -60,9 +69,12 @@ public sealed class ExampleModPlugin : BaseUnityPlugin {
 	}
 
 	/// <summary>
-	/// Allows multiplayer peers whose Major.Minor version matches, so patch releases interoperate cleanly.
+	/// Accepts multiplayer peers with a matching Major.Minor version so patch releases interoperate.
 	/// </summary>
 	internal sealed class MajorMinorVersionValidator : IVersionValidator {
+		/// <summary>
+		/// Returns true if <paramref name="remoteVersion"/> matches the local Major.Minor version.
+		/// </summary>
 		public bool ValidateVersion(string remoteVersion) {
 			if (TryParseMajorMinor(PluginVersion, out var localMajor, out var localMinor)
 				&& TryParseMajorMinor(remoteVersion, out var remoteMajor, out var remoteMinor)) {
@@ -71,6 +83,9 @@ public sealed class ExampleModPlugin : BaseUnityPlugin {
 			return string.Equals(PluginVersion, remoteVersion, StringComparison.Ordinal);
 		}
 
+		/// <summary>
+		/// Parses the leading Major.Minor numbers from a version string, ignoring pre-release suffixes.
+		/// </summary>
 		private static bool TryParseMajorMinor(string versionString, out int major, out int minor) {
 			major = 0;
 			minor = 0;
