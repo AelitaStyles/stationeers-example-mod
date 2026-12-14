@@ -7,7 +7,7 @@
 	<Name>ExampleMod</Name>
 	<Author>Snowy</Author>
 	<Version>0.0.0</Version>
-	<!-- Steam description using steam styling tags for Steam workshop page -->
+	<!-- Steam Workshop description (BBCode) -->
 	<Description>[h1]ExampleMod[/h1]
 
 		Short summary here.
@@ -28,14 +28,14 @@
 
 		[b]AI Disclosure:[/b] Designed and tested by me with human-made assets; AI is only used for C# coding assistance and every line is reviewed. If it breaks, yell at me and I'll fix it.
 	</Description>
-	<!-- The whole contents of ChangeLog should be changed for each publication for Steam workshop page -->
+	<!-- Replace ChangeLog contents for each Steam Workshop release -->
 	<ChangeLog>
 		[h3]Version 0.0.0:[/h3]
 		[list]
 		[*]Initial release
 		[/list]
 	</ChangeLog>
-	<!-- StationeersMods and BepInEx tags for Steam workshop page will be automatically added by the framework when publishing -->
+	<!-- StationeersMods and BepInEx tags are added automatically on publish -->
 	<Tags>
 		<Tag>Mod</Tag>
 	</Tags>

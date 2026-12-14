@@ -10,7 +10,7 @@
 - Test in-game (singleplayer, plus multiplayer and save/load where relevant).
 
 ## AI Policy
-Applies to maintainers and contributors alike:
+Applies to maintainers and contributors:
 - **Code**: AI coding tools are allowed for drafting, refactoring, and debugging, but design, review, and in-game testing must be human-led. If you submit AI-assisted code, you must understand every line, test it in-game, and answer review questions; PRs that fail this will be closed.
 - **Art, models & audio**: No AI-generated assets. All visual and audio assets must be human-made or properly licensed.
 

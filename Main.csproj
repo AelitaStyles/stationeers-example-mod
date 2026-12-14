@@ -8,11 +8,22 @@
 	<Import Project="Main.props" />
 	<Import Project="Template/Template.props" />
 	<Import Project="Template/FindStationeers.props" />
-	<!-- Optional: Uncomment to import StationeersUiKit from a sibling checkout.
 	<PropertyGroup>
-		<StationeersUiKitDir Condition="'$(StationeersUiKitDir)' == ''">../stationeers-uikit</StationeersUiKitDir>
+		<StationeersModKitDir Condition="'$(StationeersModKitDir)' == ''">../stationeers-modkit</StationeersModKitDir>
 	</PropertyGroup>
+	<Import Project="$(StationeersModKitDir)/StationeersModKit.props" Condition="Exists('$(StationeersModKitDir)/StationeersModKit.props')" />
+	<Target Name="CheckStationeersKits" BeforeTargets="BeforeBuild">
+		<Error Condition="!Exists('$(StationeersModKitDir)/StationeersModKit.props')" Text="Could not find StationeersModKit at '$(StationeersModKitDir)'. Clone stationeers-modkit beside this repo or pass -p:StationeersModKitDir=/path/to/stationeers-modkit." />
+	</Target>
+	<!-- Optional: Uncomment to import additional Stationeers kits from sibling checkouts.
+	<PropertyGroup>
+		<StationeersPrefabKitDir Condition="'$(StationeersPrefabKitDir)' == ''">../stationeers-prefabkit</StationeersPrefabKitDir>
+		<StationeersUiKitDir Condition="'$(StationeersUiKitDir)' == ''">../stationeers-uikit</StationeersUiKitDir>
+		<StationeersSensoryKitDir Condition="'$(StationeersSensoryKitDir)' == ''">../stationeers-sensorykit</StationeersSensoryKitDir>
+	</PropertyGroup>
+	<Import Project="$(StationeersPrefabKitDir)/StationeersPrefabKit.props" Condition="Exists('$(StationeersPrefabKitDir)/StationeersPrefabKit.props')" />
 	<Import Project="$(StationeersUiKitDir)/StationeersUiKit.props" Condition="Exists('$(StationeersUiKitDir)/StationeersUiKit.props')" />
+	<Import Project="$(StationeersSensoryKitDir)/StationeersSensoryKit.props" Condition="Exists('$(StationeersSensoryKitDir)/StationeersSensoryKit.props')" />
 	-->
 	<PropertyGroup>
 		<!-- Krafs.Publicizer and MonoMod.Utils both define IgnoresAccessChecksToAttribute. -->

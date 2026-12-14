@@ -42,7 +42,7 @@
 			IncludeAssets="compile"
 		/>
 
-		<!-- Publicize Assembly-CSharp.dll so patches can access private members directly -->
+		<!-- Publicise Assembly-CSharp.dll so patches can access private members directly -->
 		<PackageReference Include="Krafs.Publicizer" Version="2.3.0">
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>

@@ -53,7 +53,7 @@ def name_matches(name, query):
 
 
 def load_game_environment(game_data_dir):
-	"""Load Stationeers serialized asset files into a single UnityPy Environment."""
+	"""Load Stationeers serialised asset files into a single UnityPy Environment."""
 	env = UnityPy.Environment()
 	env.path = game_data_dir
 	candidates = []
