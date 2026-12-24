@@ -2,8 +2,12 @@
 bin/
 obj/
 
-# Dumped reference assets
+# Game-derived & licensed assets, dumps, and built outputs (not redistributed in source control)
 Assets/Raw/
+Assets/Source/*
+!Assets/Source/.gitkeep
+Assets/Build/*
+!Assets/Build/.gitkeep
 
 # Python bytecode
 __pycache__/

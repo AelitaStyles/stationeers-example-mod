@@ -17,17 +17,17 @@ Based on [stationeers-example-mod](https://github.com/aproposmath/stationeers-ex
 ## Assets
 
 - `Assets/Raw/`: Dumped game assets (gitignored).
-- `Assets/Source/`: Editable sources (`.blend`, unedited audio, layered textures).
-- `Assets/Build/`: Exported files to bundle (`.fbx`, `.wav`, `.ogg`, `.png`, `.prefab`).
+- `Assets/Source/`: Editable sources (`.blend`, `.fbx`, unedited audio, layered textures).
+- `Assets/Build/`: Runtime assets (`.glb.gz`/`.glb`, `.dds.gz`/`.dds`/`.png`, `.wav`).
 
 ```bash
 ./build.sh --dump ItemSprayGun                 # Dump prefab (.blend + textures) and audio to Assets/Raw/
 ./build.sh --dump "Breath*" --dump-type audio  # Dump matching AudioClips to Assets/Raw/Audio/
-./build.sh --assets                            # Build AssetBundle, compile, test, and deploy
-./build.sh --assets-only                       # Build Assets/<assembly>.assets only
+./build.sh --assets                            # Convert Assets/Source/ -> Assets/Build/, compile, test, and deploy
+./build.sh --assets-only                       # Convert Assets/Source/ -> Assets/Build/ only
 ```
 
-Any `Assets/*.assets` file is embedded into the DLL as `<AssemblyName>.Assets.<filename>.assets`. Targets Unity `2022.3.62f3` by default (`--unity` / `UNITY_EDITOR`, `--unity-version` / `UNITY_VERSION`).
+Files under `Assets/Build/` auto-embed into the DLL as `<AssemblyName>.Assets.<RelativePath>` and load at runtime via `Stationeers.PrefabKit.EmbeddedAssetPack` (no Unity Editor required). Pass `--pcm-audio` to encode `.wav` files as 16-bit PCM instead of IMA-ADPCM.
 
 ## Stationeers Gotchas
 
