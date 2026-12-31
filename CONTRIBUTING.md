@@ -6,7 +6,7 @@
 
 ## Building & Testing
 - Follow [README.md](README.md#quickstart).
-- Match existing code style; Release builds must pass with 0 warnings and 0 errors (`dotnet build Main.csproj -c Release`).
+- Match existing code style; Release builds must pass with 0 warnings and 0 errors (`dotnet build ExampleMod.csproj -c Release`).
 - Test in-game (singleplayer, plus multiplayer and save/load where relevant).
 
 ## AI Policy

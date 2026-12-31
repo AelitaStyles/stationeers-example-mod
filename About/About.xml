@@ -6,11 +6,11 @@
 	<ModID />
 	<Name>ExampleMod</Name>
 	<Author>Snowy</Author>
-	<Version>0.0.0</Version>
+	<Version>1.0.0</Version>
 	<!-- Steam Workshop description (BBCode) -->
 	<Description>[h1]ExampleMod[/h1]
 
-		Short summary here.
+		Short summary of what this mod adds to Stationeers.
 
 		[h2]Features[/h2]
 		[list]
@@ -18,19 +18,19 @@
 		[/list]
 
 		[h2]Configuration[/h2]
-		Settings can be changed in StationeersLaunchPad's mod config menu.
+		Settings can be adjusted in StationeersLaunchPad's mod config menu.
 
 		[h2]Requirements[/h2]
 		Requires [url=https://github.com/StationeersLaunchPad/StationeersLaunchPad]StationeersLaunchPad[/url] (and BepInEx). Subscribing on Steam alone will not load this mod.
 
 		[h2]Bug Reports &amp; Contributions[/h2]
-		Source code, bug reports, and pull requests are welcome on [url=https://github.com/AelitaStyles/stationeers-example-mod]GitHub[/url].
+		Source, bug reports, and pull requests live on [url=https://github.com/AelitaStyles/stationeers-example-mod]GitHub[/url].
 
 		[b]AI Disclosure:[/b] Designed and tested by me with human-made assets; AI is only used for C# coding assistance and every line is reviewed. If it breaks, yell at me and I'll fix it.
 	</Description>
 	<!-- Replace ChangeLog contents for each Steam Workshop release -->
 	<ChangeLog>
-		[h3]Version 0.0.0:[/h3]
+		[h3]Version 1.0.0:[/h3]
 		[list]
 		[*]Initial release
 		[/list]

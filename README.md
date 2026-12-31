@@ -6,7 +6,7 @@ Based on [stationeers-example-mod](https://github.com/aproposmath/stationeers-ex
 
 ## Quickstart
 
-1. Set `ModID`, `AssemblyName`, and `Description` in `Main.props`.
+1. Set `ModID`, `AssemblyName`, and `Description` in `ExampleMod.props`.
 2. Update `About/About.xml`.
 3. Build, test, and deploy:
    ```bash
